@@ -6,21 +6,50 @@
     <title>Axzora Super App · Happy Paisa on BSC</title>
     <meta
       name="description"
-      content="Axzora Super App: a mobile-first Happy Paisa (HP) dApp on BNB Smart Chain — mint, burn, transfer, stake, voice commands and an AI avatar. Plus AxzoraOS and the Ludo room server."
+      content="Axzora Super App: a mobile-first Happy Paisa (HP) dApp on BNB Smart Chain — mint, burn, transfer, stake, voice commands and an AI avatar. Plus AxzoraOS, Axzora Ecosystem, and Axzora Ludo."
     />
     <meta name="theme-color" content="#06070e" />
-    <meta property="og:title" content="Axzora Super App" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://axzoraharry.github.io/axzorasuperapp/" />
+    <meta property="og:title" content="Axzora Super App · Happy Paisa on BSC" />
     <meta
       property="og:description"
       content="Happy Paisa (HP) on BNB Smart Chain — mobile-first, self-custody, no backend required."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Axzora Super App · Happy Paisa on BSC" />
+    <meta
+      name="twitter:description"
+      content="Happy Paisa (HP) on BNB Smart Chain — mobile-first, self-custody, no backend required."
+    />
+    <link
+      rel="canonical"
+      href="https://axzoraharry.github.io/axzorasuperapp/"
     />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E"
     />
+    <script>
+      (() => {
+        try {
+          const stored = localStorage.getItem("axzora.theme");
+          if (stored === "light" || stored === "dark") {
+            document.documentElement.dataset.theme = stored;
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) {
+              meta.setAttribute("content", stored === "light" ? "#f6f7fb" : "#06070e");
+            }
+          }
+        } catch (error) {
+          /* storage can throw in private mode */
+        }
+      })();
+    </script>
     <style>
       :root {
         --bg: #06070e;
+        --nav-bg: rgba(10, 12, 24, 0.9);
         --surface: rgba(255, 255, 255, 0.045);
         --card: rgba(255, 255, 255, 0.06);
         --text: #f7f7ff;
@@ -28,6 +57,8 @@
         --accent: #7c3aed;
         --accent-2: #0ea5e9;
         --accent-soft: rgba(124, 58, 237, 0.16);
+        --link: #c4b5fd;
+        --btn-primary-bg: linear-gradient(135deg, #5b21b6, #7e22ce);
         --border: rgba(255, 255, 255, 0.09);
         --ok: #34d399;
         --warn: #fbbf24;
@@ -37,17 +68,20 @@
 
       [data-theme="light"] {
         --bg: #f6f7fb;
-        --surface: rgba(9, 12, 24, 0.03);
-        --card: rgba(255, 255, 255, 0.85);
+        --nav-bg: rgba(255, 255, 255, 0.93);
+        --surface: rgba(9, 12, 24, 0.04);
+        --card: rgba(255, 255, 255, 0.92);
         --text: #0d1424;
-        --muted: #566079;
-        --accent: #6d28d9;
-        --accent-2: #0284c7;
-        --accent-soft: rgba(109, 40, 217, 0.1);
-        --border: rgba(13, 20, 36, 0.1);
-        --ok: #059669;
-        --warn: #b45309;
-        --bad: #dc2626;
+        --muted: #475569;
+        --accent: #5b21b6;
+        --accent-2: #0369a1;
+        --accent-soft: rgba(91, 33, 182, 0.1);
+        --link: #5b21b6;
+        --btn-primary-bg: linear-gradient(135deg, #5b21b6, #7e22ce);
+        --border: rgba(13, 20, 36, 0.12);
+        --ok: #047857;
+        --warn: #9a3412;
+        --bad: #b91c1c;
         --shadow: 0 18px 40px rgba(13, 20, 36, 0.12);
       }
 
@@ -68,6 +102,26 @@
         min-height: 100vh;
         line-height: 1.6;
         -webkit-font-smoothing: antialiased;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: -100%;
+        left: 1rem;
+        z-index: 100;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        background: var(--bg);
+        color: var(--text);
+        border: 2px solid var(--accent-2);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.88rem;
+        box-shadow: var(--shadow);
+      }
+
+      .skip-link:focus-visible {
+        top: 0.75rem;
       }
 
       .glow {
@@ -100,7 +154,7 @@
         padding: 0.7rem 0.9rem 0.7rem 1.2rem;
         border: 1px solid var(--border);
         border-radius: 999px;
-        background: var(--surface);
+        background: var(--nav-bg);
         backdrop-filter: blur(18px) saturate(140%);
         box-shadow: var(--shadow);
       }
@@ -178,7 +232,7 @@
       }
 
       .btn.primary {
-        background: linear-gradient(135deg, var(--accent), #a855f7);
+        background: var(--btn-primary-bg);
         border-color: transparent;
         color: #fff;
         font-weight: 600;
@@ -186,6 +240,11 @@
 
       .btn.ghost {
         background: transparent;
+      }
+
+      .btn-sm {
+        padding: 0.34rem 0.8rem;
+        font-size: 0.82rem;
       }
 
       .icon-btn {
@@ -245,7 +304,14 @@
 
       h1 em {
         font-style: normal;
-        background: linear-gradient(100deg, #a855f7, #38bdf8 60%, #22d3ee);
+        background: linear-gradient(100deg, #c084fc, #38bdf8 60%, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      [data-theme="light"] h1 em {
+        background: linear-gradient(100deg, #5b21b6, #0369a1 60%, #0f766e);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -296,6 +362,7 @@
       /* sections ---------------------------------------------------- */
       section {
         padding: clamp(2.2rem, 5vw, 3.6rem) 0;
+        scroll-margin-top: 6rem;
       }
 
       .head {
@@ -317,6 +384,13 @@
         font-size: 0.88rem;
       }
 
+      .status-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+
       .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -324,6 +398,7 @@
       }
 
       .card {
+        min-width: 0;
         border: 1px solid var(--border);
         background: var(--card);
         border-radius: 1.1rem;
@@ -350,6 +425,21 @@
         color: var(--muted);
         font-size: 0.9rem;
         margin-top: 0.45rem;
+      }
+
+      .card a:not(.btn) {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .card-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-top: 0.7rem;
+        font-size: 0.85rem;
+        font-weight: 550;
       }
 
       .tag {
@@ -397,6 +487,13 @@
         border-bottom: 0;
       }
 
+      .note {
+        display: block;
+        margin-top: 0.35rem;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
       code,
       pre {
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -407,7 +504,7 @@
         background: var(--accent-soft);
         padding: 0.08rem 0.35rem;
         border-radius: 0.35rem;
-        word-break: break-all;
+        overflow-wrap: anywhere;
       }
 
       pre {
@@ -419,6 +516,14 @@
         line-height: 1.55;
         color: var(--text);
         margin-top: 0.7rem;
+      }
+
+      pre code {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+        overflow-wrap: normal;
+        word-break: normal;
       }
 
       /* status ------------------------------------------------------ */
@@ -469,6 +574,26 @@
         border-color: var(--bad);
       }
 
+      .badge.pending {
+        color: var(--muted);
+        border-color: var(--border);
+      }
+
+      .noscript-note {
+        border: 1px solid var(--border);
+        border-radius: 0.8rem;
+        padding: 0.75rem 0.95rem;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .noscript-note a {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
       footer {
         border-top: 1px solid var(--border);
         margin-top: 2rem;
@@ -477,32 +602,69 @@
         font-size: 0.85rem;
         display: flex;
         flex-wrap: wrap;
-        gap: 0.8rem;
+        gap: 0.8rem 1.2rem;
         justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.15rem;
       }
 
       footer a {
         color: var(--muted);
         text-decoration: none;
-        margin-left: 1rem;
       }
 
-      footer a:hover {
+      footer a:hover,
+      footer a:focus-visible {
         color: var(--text);
       }
 
       @media (max-width: 760px) {
+        nav {
+          flex-wrap: wrap;
+          border-radius: 1.25rem;
+          gap: 0.5rem 0.6rem;
+          padding: 0.6rem 0.8rem;
+        }
+
+        nav .btn.primary {
+          padding: 0.4rem 0.75rem;
+          font-size: 0.84rem;
+        }
+
+        nav .icon-btn {
+          width: 2.1rem;
+          height: 2.1rem;
+        }
+
         .links {
+          order: 3;
+          width: 100%;
+          gap: 1rem;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+          padding-top: 0.45rem;
+          border-top: 1px solid var(--border);
+          white-space: nowrap;
+        }
+
+        .links::-webkit-scrollbar {
           display: none;
         }
 
-        nav {
-          padding-left: 1rem;
+        section {
+          scroll-margin-top: 7.5rem;
         }
 
         .head {
           flex-direction: column;
-          gap: 0.2rem;
+          align-items: flex-start;
+          gap: 0.35rem;
         }
       }
 
@@ -520,10 +682,11 @@
   </head>
 
   <body>
-    <div class="glow"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="glow" aria-hidden="true"></div>
 
     <div class="wrap">
-      <nav>
+      <nav aria-label="Primary">
         <div class="brand">
           <span class="mark" aria-hidden="true">A</span>
           Axzora
@@ -538,227 +701,348 @@
         <div class="actions">
           <a
             class="btn primary"
-            href="https://github.com/axzoraharry/axzora-super-app"
+            href="https://github.com/axzoraharry/axzora-ota/releases/latest"
             target="_blank"
-            rel="noreferrer"
-            >Open app</a
+            rel="noopener noreferrer"
+            >Get AxzoraOS</a
           >
-          <button class="icon-btn" id="theme" type="button" aria-label="Toggle colour theme">◐</button>
+          <button
+            class="icon-btn"
+            id="theme"
+            type="button"
+            aria-label="Toggle colour theme"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">◐</span>
+          </button>
         </div>
       </nav>
 
-      <header class="hero">
-        <span class="pill"><span class="dot ok"></span> BNB Smart Chain · self-custody</span>
-        <h1>Happy Paisa, in your pocket.<br /><em>No backend required.</em></h1>
-        <p class="lede">
-          The Axzora Super App is a mobile-first dApp for the Happy Paisa (HP) token: mint,
-          burn, transfer and stake straight from a browser wallet, with a voice-controlled
-          avatar, live pricing and a built-in wallet view. Everything runs client-side, so
-          there is nothing to host and no server key to leak.
-        </p>
-        <div class="cta">
-          <a
-            class="btn primary"
-            href="https://github.com/axzoraharry/axzora-super-app"
-            target="_blank"
-            rel="noreferrer"
-            >Launch the app</a
+      <main id="main-content">
+        <header class="hero">
+          <span class="pill"
+            ><span class="dot ok" aria-hidden="true"></span> BNB Smart Chain · self-custody</span
           >
-          <a class="btn" href="https://axzoraharry.github.io/axzora-docs/" target="_blank" rel="noreferrer"
-            >Read the docs</a
-          >
-          <a
-            class="btn ghost"
-            href="https://github.com/axzoraharry/axzora-ota/releases/latest"
-            target="_blank"
-            rel="noreferrer"
-            >Download AxzoraOS</a
-          >
-        </div>
-
-        <div class="facts">
-          <div class="fact"><b>11.00 USDT</b><span>HP reference price</span></div>
-          <div class="fact"><b>0x38</b><span>Chain ID (56)</span></div>
-          <div class="fact"><b>6% APR</b><span>Staking · 30-day lock</span></div>
-          <div class="fact"><b>0 secrets</b><span>Committed to the repo</span></div>
-        </div>
-      </header>
-
-      <section id="app">
-        <div class="head">
-          <h2>What the app does</h2>
-          <p>All client-side, in one static page</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>Mint · burn · transfer</h3>
-            <p>
-              Full HP interface against the deployed contract, with BNB gas handling and a
-              pre-flight simulation so a transaction that would revert is caught before you
-              sign it.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Staking</h3>
-            <p>
-              Stake HP for 6% APR with a 30-day lock. Accrued rewards update live and an early
-              withdrawal is blocked in the UI, not just in the contract.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Live price and portfolio</h3>
-            <p>
-              USD and INR pricing from CoinGecko, Dexscreener and BSCScan. The BSCScan key is
-              read from <code>localStorage</code> — it is no longer committed.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Voice and avatar</h3>
-            <p>
-              20+ voice commands, an animated Mr Happy avatar and speech synthesis. Every
-              browser API is feature-detected, so a WebView without speech falls back to text.
-            </p>
-          </article>
-          <article class="card">
-            <h3>On-device biometrics</h3>
-            <p>
-              Face detection over TFJS with version-agnostic model adapters and a clean
-              fallback when a model cannot load. Frames never leave the device.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Built-in wallet</h3>
-            <p>
-              Non-custodial local wallet plus a security manager that watches account and
-              network changes and warns before an unsafe approval.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="ecosystem">
-        <div class="head">
-          <h2>The rest of the ecosystem</h2>
-          <p>Six repositories, one update channel</p>
-        </div>
-        <div class="grid">
-          <article class="card">
-            <h3>AxzoraOS <span class="tag">Android</span></h3>
-            <p>
-              The shell: gesture HUD, hub panel and in-app OTA. Signed v18.18 (versionCode 210),
-              delivered by its own manifest instead of a store.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Axzora Server <span class="tag">Node</span></h3>
-            <p>
-              Local-first OTA hub: <code>/update/check</code>, APK download, families and
-              ledger. Prefers a phone-local APK and only redirects to GitHub when it is
-              missing.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Axzora Ludo <span class="tag">WebSocket</span></h3>
-            <p>
-              Authoritative multiplayer Ludo with AI seat hand-off, a browser client and 17
-              tests covering the board, captures and a full four-player game to a winner.
-            </p>
-          </article>
-          <article class="card">
-            <h3>Axzora Docs <span class="tag">Pages</span></h3>
-            <p>
-              Install steps, the OTA manifest contract, keyboard and gestures, troubleshooting
-              and a version table.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="token">
-        <div class="head">
-          <h2>Token facts</h2>
-          <p>Verify these before you sign anything</p>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Field</th>
-                <th scope="col">Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>HP token (BSC mainnet)</td>
-                <td><code>0x9A1BA34e3B23e258974baEE1E883BE9374A39276</code></td>
-              </tr>
-              <tr>
-                <td>USDT (BSC)</td>
-                <td><code>0x55d398326f99059fF775485246999027B3197955</code></td>
-              </tr>
-              <tr>
-                <td>Chain</td>
-                <td>
-                  BNB Smart Chain · <code>0x38</code> (56) · RPC
-                  <code>bsc-dataseed1.binance.org</code>
-                </td>
-              </tr>
-              <tr>
-                <td>Reference price</td>
-                <td>1 HP = 11.00 USDT · 105% collateral ratio</td>
-              </tr>
-              <tr>
-                <td>API key</td>
-                <td>
-                  Never committed — set it with
-                  <code>localStorage.setItem('axzora.bsc.key', …)</code> or <code>?bsc_key=</code>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="quickstart">
-        <div class="head">
-          <h2>Run it yourself</h2>
-          <p>Static files, one command</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h3>Serve the app locally</h3>
-            <pre><code>git clone https://github.com/axzoraharry/axzora-super-app
-cd axzora-super-app
-npm start          # http://localhost:5173</code></pre>
-            <p>
-              Then connect a wallet on BSC mainnet. <code>npm run check</code> runs a syntax and
-              secret scan over the whole tree.
-            </p>
+          <h1>Happy Paisa, in your pocket.<br /><em>No backend required.</em></h1>
+          <p class="lede">
+            The Axzora Super App is a mobile-first dApp for the Happy Paisa (HP) token: mint,
+            burn, transfer and stake straight from a browser wallet, with a voice-controlled
+            avatar, live pricing and a built-in wallet view. Everything runs client-side, so
+            there is nothing to host and no server key to leak.
+          </p>
+          <div class="cta">
+            <a
+              class="btn primary"
+              href="https://github.com/axzoraharry/axzora-ota/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Download AxzoraOS</a
+            >
+            <a
+              class="btn"
+              href="https://github.com/axzoraharry/axzora-ecosystem"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Explore ecosystem</a
+            >
+            <a
+              class="btn ghost"
+              href="https://axzoraharry.github.io/axzora-docs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read the docs</a
+            >
           </div>
-          <div class="card">
-            <h3>Install AxzoraOS</h3>
-            <pre><code>sha256sum AxzoraOS-18.18.apk
-# 1d0ae458d93dfdd04938b11d…
-# cert F9276561…90456  (v2 + v3)</code></pre>
-            <p>Allow installs from the browser, then accept the in-app update dialog.</p>
-          </div>
-        </div>
-      </section>
 
-      <section id="status">
-        <div class="head">
-          <h2>Live status</h2>
-          <p>Fetched from this browser, right now</p>
-        </div>
-        <div class="status" id="statusRows" aria-live="polite"></div>
-      </section>
+          <div class="facts">
+            <div class="fact"><b>11.00 USDT</b><span>HP reference price</span></div>
+            <div class="fact"><b>0x38</b><span>Chain ID (56)</span></div>
+            <div class="fact"><b>6% APR</b><span>Staking · 30-day lock</span></div>
+            <div class="fact"><b>0 secrets</b><span>Committed to the repo</span></div>
+          </div>
+        </header>
+
+        <section id="app">
+          <div class="head">
+            <h2>What the app does</h2>
+            <p>All client-side, in one static page</p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <h3>Mint · burn · transfer</h3>
+              <p>
+                Full HP interface against the deployed contract, with BNB gas handling and a
+                pre-flight simulation so a transaction that would revert is caught before you
+                sign it.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Staking</h3>
+              <p>
+                Stake HP for 6% APR with a 30-day lock. Accrued rewards update live and an early
+                withdrawal is blocked in the UI, not just in the contract.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Live price and portfolio</h3>
+              <p>
+                USD and INR pricing from CoinGecko, Dexscreener and BSCScan. The BSCScan key is
+                read from <code>localStorage</code> — it is no longer committed.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Voice and avatar</h3>
+              <p>
+                20+ voice commands, an animated Mr Happy avatar and speech synthesis. Every
+                browser API is feature-detected, so a WebView without speech falls back to text.
+              </p>
+            </article>
+            <article class="card">
+              <h3>On-device biometrics</h3>
+              <p>
+                Face detection over TFJS with version-agnostic model adapters and a clean
+                fallback when a model cannot load. Frames never leave the device.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Built-in wallet</h3>
+              <p>
+                Non-custodial local wallet plus a security manager that watches account and
+                network changes and warns before an unsafe approval.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="ecosystem">
+          <div class="head">
+            <h2>The rest of the ecosystem</h2>
+            <p>Five public repositories and the live OTA hub</p>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <h3>AxzoraOS <span class="tag">Android</span></h3>
+              <p>
+                The shell: gesture HUD, hub panel and in-app OTA. Signed
+                <span data-ota-version>v18.59 (code 251)</span>, delivered by its own manifest
+                instead of a store.
+              </p>
+              <a
+                class="card-link"
+                href="https://github.com/axzoraharry/axzora-ota/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Latest release &amp; checksums</a
+              >
+            </article>
+            <article class="card">
+              <h3>Axzora Ecosystem <span class="tag">Web</span></h3>
+              <p>
+                Interactive Vite + React directory for Axzora services, release manifests and
+                live endpoint health checks.
+              </p>
+              <a
+                class="card-link"
+                href="https://github.com/axzoraharry/axzora-ecosystem"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/axzoraharry/axzora-ecosystem</a
+              >
+            </article>
+            <article class="card">
+              <h3>Axzora Ludo <span class="tag">WebSocket</span></h3>
+              <p>
+                Authoritative multiplayer Ludo with AI seat hand-off, a browser client and
+                automated tests covering the board, captures and a full four-player game to a
+                winner.
+              </p>
+              <a
+                class="card-link"
+                href="https://github.com/axzoraharry/axzora-ludo"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/axzoraharry/axzora-ludo</a
+              >
+            </article>
+            <article class="card">
+              <h3>Axzora Docs <span class="tag">Pages</span></h3>
+              <p>
+                Install steps, the OTA manifest contract, keyboard and gestures, troubleshooting
+                and a version table.
+              </p>
+              <a
+                class="card-link"
+                href="https://axzoraharry.github.io/axzora-docs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >axzoraharry.github.io/axzora-docs</a
+              >
+            </article>
+            <article class="card">
+              <h3>Mr Happy Assistant <span class="tag">Android</span></h3>
+              <p>
+                Companion Android wrapper for the Mr Happy voice assistant with self-hosted OTA
+                manifest updates.
+              </p>
+              <a
+                class="card-link"
+                href="https://github.com/axzoraharry/mr-happy-assistant-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                >github.com/axzoraharry/mr-happy-assistant-app</a
+              >
+            </article>
+            <article class="card">
+              <h3>Axzora Server <span class="tag">Node · Private</span></h3>
+              <p>
+                Local-first OTA hub serving <code>/update/check</code>, APK downloads, families
+                and ledger. The source repo (alongside the standalone Super App web source) is
+                currently private; its live manifest is probed below.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="token">
+          <div class="head">
+            <h2>Token facts</h2>
+            <p>Verify these before you sign anything</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Field</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HP token (BSC mainnet)</td>
+                  <td><code>0x9A1BA34e3B23e258974baEE1E883BE9374A39276</code></td>
+                </tr>
+                <tr>
+                  <td>USDT (BSC)</td>
+                  <td><code>0x55d398326f99059fF775485246999027B3197955</code></td>
+                </tr>
+                <tr>
+                  <td>Chain</td>
+                  <td>
+                    BNB Smart Chain · <code>0x38</code> (56) · RPC
+                    <code>bsc-dataseed1.binance.org</code>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Reference price</td>
+                  <td>1 HP = 11.00 USDT · 105% collateral ratio</td>
+                </tr>
+                <tr>
+                  <td>API key</td>
+                  <td>
+                    Never committed — prefer
+                    <code>localStorage.setItem('axzora.bsc.key', …)</code> or <code>?bsc_key=</code>
+                    <span class="note"
+                      >Security note: never share, bookmark, or screenshot URLs containing
+                      <code>?bsc_key=</code>, as query parameters can leak via browser history
+                      and <code>Referer</code> headers.</span
+                    >
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="quickstart">
+          <div class="head">
+            <h2>Run it yourself</h2>
+            <p>Public repositories and signed releases</p>
+          </div>
+          <div class="grid">
+            <div class="card">
+              <h3>Clone the public repos</h3>
+              <pre><code># Ecosystem dashboard (Vite + React)
+git clone https://github.com/axzoraharry/axzora-ecosystem
+cd axzora-ecosystem/frontend &amp;&amp; npm ci &amp;&amp; npm run dev
+
+# Authoritative Ludo room server (Node)
+git clone https://github.com/axzoraharry/axzora-ludo
+cd axzora-ludo &amp;&amp; npm ci &amp;&amp; npm start</code></pre>
+              <p>
+                The standalone Super App web source repository is currently private; use the
+                signed AxzoraOS package or explore the open ecosystem repositories above.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Install &amp; verify AxzoraOS</h3>
+              <pre><code># Verify the downloaded APK against the release checksum
+sha256sum AxzoraOS-<span data-ota-apk-ver>18.59</span>.apk</code></pre>
+              <p>
+                Compare the full SHA-256 digest against the
+                <a
+                  href="https://github.com/axzoraharry/axzora-ota/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >official release checksums on axzora-ota</a
+                >
+                (currently <span data-ota-version>v18.59 (code 251)</span>). Allow installs from
+                the browser, then accept the in-app update dialog.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="status">
+          <div class="head">
+            <div>
+              <h2>Live status</h2>
+              <p>Fetched from this browser, right now</p>
+            </div>
+            <div class="status-head-actions">
+              <button class="btn btn-sm" id="recheck" type="button">Recheck</button>
+            </div>
+          </div>
+          <div class="status" id="statusRows" aria-live="polite"></div>
+          <noscript>
+            <p class="noscript-note">
+              JavaScript is disabled, so live browser probes cannot run here. Check the
+              <a
+                href="https://github.com/axzoraharry/axzora-ota/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                >latest AxzoraOS release</a
+              >
+              or inspect the endpoints directly.
+            </p>
+          </noscript>
+        </section>
+      </main>
 
       <footer>
         <span>© <span id="year">2026</span> Axzora · MIT for the open parts</span>
-        <span>
-          <a href="https://github.com/axzoraharry" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://axzoraharry.github.io/axzora-docs/" target="_blank" rel="noreferrer">Docs</a>
-          <a href="https://github.com/axzoraharry/axzora-ota/releases" target="_blank" rel="noreferrer"
+        <span class="footer-links">
+          <a
+            href="https://github.com/axzoraharry"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+          <a
+            href="https://github.com/axzoraharry/axzora-ecosystem"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Ecosystem</a
+          >
+          <a
+            href="https://axzoraharry.github.io/axzora-docs/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Docs</a
+          >
+          <a
+            href="https://github.com/axzoraharry/axzora-ota/releases"
+            target="_blank"
+            rel="noopener noreferrer"
             >Releases</a
           >
         </span>
@@ -770,28 +1054,70 @@ npm start          # http://localhost:5173</code></pre>
         // ---- theme -----------------------------------------------------
         const root = document.documentElement;
         const KEY = "axzora.theme";
-        try {
-          const stored = localStorage.getItem(KEY);
-          if (stored === "light" || stored === "dark") root.dataset.theme = stored;
-        } catch (error) {
-          /* storage can throw in private mode */
+        const themeButton = document.getElementById("theme");
+        const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+        const syncThemeUI = (theme) => {
+          const isDark = theme !== "light";
+          if (themeButton) {
+            themeButton.setAttribute("aria-pressed", String(isDark));
+          }
+          if (themeColorMeta) {
+            themeColorMeta.setAttribute("content", isDark ? "#06070e" : "#f6f7fb");
+          }
+        };
+
+        syncThemeUI(root.dataset.theme);
+
+        if (themeButton) {
+          themeButton.addEventListener("click", () => {
+            const next = root.dataset.theme === "dark" ? "light" : "dark";
+            root.dataset.theme = next;
+            syncThemeUI(next);
+            try {
+              localStorage.setItem(KEY, next);
+            } catch (error) {
+              /* ignore */
+            }
+          });
         }
 
-        const themeButton = document.getElementById("theme");
-        themeButton.addEventListener("click", () => {
-          const next = root.dataset.theme === "dark" ? "light" : "dark";
-          root.dataset.theme = next;
-          themeButton.setAttribute("aria-pressed", String(next === "dark"));
-          try {
-            localStorage.setItem(KEY, next);
-          } catch (error) {
-            /* ignore */
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+
+        // ---- live status helpers ---------------------------------------
+        const formatVersion = (raw) => {
+          if (typeof raw !== "string" && typeof raw !== "number") return null;
+          const trimmed = String(raw).trim();
+          if (!trimmed) return null;
+          const stripped = trimmed.replace(/^v+/i, "");
+          if (!stripped) return null;
+          return "v" + stripped;
+        };
+
+        const syncOtaCopy = (data) => {
+          if (!data || typeof data !== "object") return;
+          const formatted = formatVersion(data.versionName || data.version);
+          if (!formatted) return;
+          const rawCode =
+            typeof data.versionCode === "number" ||
+            (typeof data.versionCode === "string" && data.versionCode.trim())
+              ? String(data.versionCode).trim()
+              : null;
+          const label = rawCode ? formatted + " (code " + rawCode + ")" : formatted;
+          document.querySelectorAll("[data-ota-version]").forEach((el) => {
+            el.textContent = label;
+          });
+          const bareVersion = formatted.slice(1);
+          if (/^[0-9A-Za-z._-]+$/.test(bareVersion)) {
+            document.querySelectorAll("[data-ota-apk-ver]").forEach((el) => {
+              el.textContent = bareVersion;
+            });
           }
-        });
+        };
 
-        document.getElementById("year").textContent = String(new Date().getFullYear());
-
-        // ---- live status ----------------------------------------------
         const endpoints = [
           {
             label: "OTA manifest",
@@ -799,10 +1125,16 @@ npm start          # http://localhost:5173</code></pre>
             url: "https://axzora-server-k39z.onrender.com/update/check",
             pick: (data) => {
               if (!data || typeof data !== "object") return null;
-              const version = data.versionName || data.version;
+              const version = formatVersion(data.versionName || data.version);
               if (!version) return null;
-              return data.versionCode ? version + " · code " + data.versionCode : String(version);
+              const code =
+                typeof data.versionCode === "number" ||
+                (typeof data.versionCode === "string" && data.versionCode.trim())
+                  ? " · code " + String(data.versionCode).trim()
+                  : "";
+              return version + code;
             },
+            onData: syncOtaCopy,
           },
           {
             label: "Ludo server",
@@ -810,15 +1142,17 @@ npm start          # http://localhost:5173</code></pre>
             url: "https://axzora-ludo.onrender.com/health",
             pick: (data) => {
               if (!data || typeof data !== "object" || data.ok !== true) return null;
+              const version = formatVersion(data.version);
               const rooms = typeof data.rooms === "number" ? " · " + data.rooms + " rooms" : "";
-              return "v" + (data.version || "ok") + rooms;
+              return (version || "healthy") + rooms;
             },
           },
         ];
 
         const rows = document.getElementById("statusRows");
+        const recheckButton = document.getElementById("recheck");
 
-        const paint = (endpoint, tone, text, detail) => {
+        const createRow = (endpoint) => {
           const row = document.createElement("div");
           row.className = "status-row";
 
@@ -826,21 +1160,84 @@ npm start          # http://localhost:5173</code></pre>
           const title = document.createElement("div");
           title.textContent = endpoint.label;
           const sub = document.createElement("small");
-          sub.textContent = detail;
+          sub.textContent = endpoint.hint + " · checking…";
           left.append(title, sub);
 
           const badge = document.createElement("span");
-          badge.className = "badge " + tone;
+          badge.className = "badge pending";
           const dot = document.createElement("span");
-          dot.className = "dot " + tone;
-          badge.append(dot, document.createTextNode(text));
+          dot.className = "dot";
+          dot.setAttribute("aria-hidden", "true");
+          const badgeText = document.createTextNode("checking…");
+          badge.append(dot, badgeText);
 
           row.append(left, badge);
-          rows.append(row);
+          return { row, sub, badge, dot, badgeText };
         };
 
-        const check = async (endpoint) => {
+        const rowRefs = endpoints.map((endpoint) => createRow(endpoint));
+        if (rows) {
+          rows.textContent = "";
+          rowRefs.forEach((ref) => rows.append(ref.row));
+        }
+
+        const paintAt = (index, tone, text, detail) => {
+          const ref = rowRefs[index];
+          if (!ref) return;
+          ref.sub.textContent = detail;
+          ref.badge.className = "badge " + tone;
+          ref.dot.className = tone === "pending" ? "dot" : "dot " + tone;
+          ref.badgeText.nodeValue = text;
+        };
+
+        const evaluateResponse = (endpoint, status, ok, body, ms) => {
+          if (status === 404 || status === 405) {
+            return {
+              tone: "warn",
+              text: "not deployed",
+              detail: endpoint.hint + " · no instance yet",
+            };
+          }
+
+          if (!ok) {
+            return {
+              tone: "bad",
+              text: "http " + status,
+              detail: endpoint.hint + " · " + ms + " ms",
+            };
+          }
+
+          if (body === null || typeof body !== "object") {
+            return {
+              tone: "bad",
+              text: "invalid response",
+              detail: endpoint.hint + " · non-JSON HTTP " + status + " · " + ms + " ms",
+            };
+          }
+
+          const picked = endpoint.pick(body);
+          if (!picked) {
+            return {
+              tone: "bad",
+              text: "unhealthy",
+              detail: endpoint.hint + " · unexpected payload · " + ms + " ms",
+            };
+          }
+
+          return {
+            tone: "ok",
+            text: "online",
+            detail: endpoint.hint + " · " + picked + " · " + ms + " ms",
+            data: body,
+          };
+        };
+
+        let activeControllers = [];
+        let runSeq = 0;
+
+        const check = async (endpoint, index, seq) => {
           const controller = new AbortController();
+          activeControllers.push(controller);
           const timer = setTimeout(() => controller.abort(), 8000);
           const started = performance.now();
           try {
@@ -850,39 +1247,59 @@ npm start          # http://localhost:5173</code></pre>
               cache: "no-store",
             });
             const ms = Math.round(performance.now() - started);
-
-            if (response.status === 404 || response.status === 405) {
-              return paint(endpoint, "warn", "not deployed", endpoint.hint + " · no instance yet");
-            }
-
             const body = await response.json().catch(() => null);
-            if (!response.ok) {
-              return paint(endpoint, "bad", "http " + response.status, endpoint.hint + " · " + ms + " ms");
-            }
+            if (seq !== runSeq) return;
 
-            return paint(
-              endpoint,
-              "ok",
-              "online",
-              endpoint.hint + " · " + (endpoint.pick(body) || "ok") + " · " + ms + " ms"
-            );
+            const verdict = evaluateResponse(endpoint, response.status, response.ok, body, ms);
+            if (verdict.tone === "ok" && typeof endpoint.onData === "function") {
+              endpoint.onData(verdict.data);
+            }
+            paintAt(index, verdict.tone, verdict.text, verdict.detail);
           } catch (error) {
+            if (seq !== runSeq) return;
             const timedOut = error && error.name === "AbortError";
-            return paint(
-              endpoint,
+            paintAt(
+              index,
               "bad",
-              timedOut ? "timed out" : "unreachable",
-              endpoint.hint + " · " + (timedOut ? "8 s limit" : "network or CORS")
+              timedOut ? "timed out" : "CORS / offline",
+              endpoint.hint + " · " + (timedOut ? "8 s limit" : "blocked by CORS or unreachable")
             );
           } finally {
             clearTimeout(timer);
           }
         };
 
-        rows.textContent = "";
-        endpoints.forEach((endpoint) => {
-          void check(endpoint);
-        });
+        const runChecks = () => {
+          runSeq += 1;
+          const seq = runSeq;
+          activeControllers.forEach((controller) => controller.abort());
+          activeControllers = [];
+
+          endpoints.forEach((endpoint, index) => {
+            paintAt(index, "pending", "checking…", endpoint.hint + " · checking…");
+          });
+
+          if (recheckButton) {
+            recheckButton.setAttribute("aria-busy", "true");
+          }
+
+          Promise.all(endpoints.map((endpoint, index) => check(endpoint, index, seq))).finally(
+            () => {
+              if (seq === runSeq && recheckButton) {
+                recheckButton.removeAttribute("aria-busy");
+              }
+            }
+          );
+        };
+
+        if (recheckButton) {
+          recheckButton.addEventListener("click", runChecks);
+        }
+
+        // Expose read-only probe helpers for automated verification
+        window.__axzoraProbe = { formatVersion, endpoints, evaluateResponse, runChecks };
+
+        runChecks();
       })();
     </script>
   </body>

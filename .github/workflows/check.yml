@@ -14,6 +14,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Landing page sanity
         run: |
           set -euo pipefail
@@ -28,3 +31,5 @@ jobs:
             echo "::error::possible secret in index.html"; exit 1
           fi
           echo "index.html $(wc -c < index.html) bytes, $(grep -c '<section' index.html) sections"
+      - name: Probe and script verification
+        run: node scripts/verify.mjs
